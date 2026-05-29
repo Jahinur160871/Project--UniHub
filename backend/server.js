@@ -56,7 +56,7 @@ const seedInitialData = async () => {
         console.log(`✅ Category created: ${cat.name}`);
       }
     }
-    console.log('📂 Categories seeding completed');
+    console.log(' Categories seeding completed');
 
     // ✅ FIXED: Only create admin if it doesn't exist (NO DELETION)
     const adminEmail = process.env.ADMIN_EMAIL || 'admin@campusmart.com';
@@ -80,17 +80,17 @@ const seedInitialData = async () => {
         emailVerified: true
       });
       
-      console.log('✅ Admin user created successfully!');
-      console.log(`📧 Email: ${adminEmail}`);
-      console.log(`🔑 Password: ${adminPlainPassword}`);
+      console.log(' Admin user created successfully!');
+      console.log(` Email: ${adminEmail}`);
+      console.log(` Password: ${adminPlainPassword}`);
     } else {
-      console.log('ℹ️ Admin user already exists - skipping creation');
-      console.log(`📧 Email: ${adminEmail}`);
+      console.log(' Admin user already exists - skipping creation');
+      console.log(` Email: ${adminEmail}`);
       
       // Optional: Verify existing admin password works
       const isValid = await bcrypt.compare(adminPlainPassword, adminExists.password);
       if (isValid) {
-        console.log('✅ Existing admin password is valid');
+        console.log(' Existing admin password is valid');
       } else {
         console.log('⚠️ WARNING: Existing admin password does not match "admin123"');
         console.log('   You may need to update the password in MongoDB Compass');
@@ -104,7 +104,7 @@ const seedInitialData = async () => {
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, async () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(` Server running on port ${PORT}`);
+ // console.log(` Environment: ${process.env.NODE_ENV || 'development'}`);
   await seedInitialData();
 });
